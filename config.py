@@ -1,12 +1,12 @@
 # config.py
 # ==================================================
-# THORYXFF BIO INJECTOR - CONFIGURATION
+# ZII BIO INJECTOR - CONFIGURATION
 # Edit these values to customize your site
 # ==================================================
 
 SITE_CONFIG = {
     # Site Identity
-    "site_name": "THORYXFF",
+    "site_name": "Zii Bio Tools",
     "site_logo_emoji": "⚡",
     
     # Free Fire Version
@@ -24,7 +24,7 @@ SITE_CONFIG = {
     
     # Bio Settings
     "bio_char_limit": 300,
-    "default_region": "IND",
+    "default_region": "ID",
     
     # Footer
     "footer_text": "THORYXFF • Neon Bio Injector",   # ← comma is correct here!

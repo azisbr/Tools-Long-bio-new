@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FF Bio Tool</title>
+<title>Zii Bio Tool</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -191,7 +191,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;
     <div class="brand-icon">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
     </div>
-    <div class="brand-name" id="siteName">FF BIO TOOL</div>
+    <div class="brand-name" id="siteName">BIO TOOLS</div>
   </div>
   <div class="topbar-btns">
     <button class="tbtn tbtn-how" id="howtoBtn">
@@ -220,8 +220,8 @@ body::before{content:'';position:fixed;inset:0;z-index:0;
     <div style="width:28px; height:28px; background:linear-gradient(135deg, var(--acc), var(--acc2)); border-radius:8px; display:flex; align-items:center; justify-content:center;">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2a10 10 0 0 0-10 10c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.26.1-2.62 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.36.2 2.37.1 2.62.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.16.58.66.5A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
     </div>
-    <span style="font-size:.75rem; font-weight:700; letter-spacing:1px; color:var(--txt);">LOGIN WITH</span>
-    <span style="font-size:.7rem; padding:2px 10px; background:rgba(124,63,255,.2); border-radius:20px; color:var(--acc);">Get EAT Token</span>
+    <span style="font-size:.75rem; font-weight:700; letter-spacing:1px; color:var(--txt);">LOGIN DENGAN</span>
+    <span style="font-size:.7rem; padding:2px 10px; background:rgba(124,63,255,.2); border-radius:20px; color:var(--acc);">GET EAT Token</span>
   </div>
   
   <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-around; align-items:center;">
@@ -273,7 +273,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;
   </div>
   
   <p style="font-size:.55rem; text-align:center; margin-top:14px; color:var(--txt3); border-top:1px solid rgba(124,63,255,.1); padding-top:10px;">
-    🔐 Login → Redirect → Token auto-fetched
+    Login → Redirect → Token auto-fetched
   </p>
 </div>
       
@@ -316,18 +316,14 @@ body::before{content:'';position:fixed;inset:0;z-index:0;
 
     <button class="btn btn-primary mb10" id="applyBtn" onclick="applyBio()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      Apply Bio to Free Fire
+      Apply Bio
     </button>
     <button class="btn btn-secondary" onclick="copyBioText()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       Copy Bio Text
     </button>
     
-    <button class="btn btn-create-site mt10" onclick="openCreateSite()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      Create Your Own Site
-    </button>
-  </div>
+  </div><!-- /page-home -->
 
   <!-- PAGE: EDITOR -->
   <div id="page-editor" class="page">
@@ -397,10 +393,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;
       Clear Editor
     </button>
     
-    <button class="btn btn-create-site mt10" onclick="openCreateSite()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      Create Your Own Site
-    </button>
   </div>
 
   <!-- PAGE: TEMPLATES -->
@@ -412,16 +404,11 @@ body::before{content:'';position:fixed;inset:0;z-index:0;
         <span class="badge">Tap to Use</span>
       </div>
       <p style="font-size:.75rem;color:var(--txt3);margin-bottom:10px;">Tap any template to load it on the Apply tab</p>
+      <div class="tpl-list" id="templateList"></div>
     </div>
-    <div class="tpl-list" id="templateList"></div>
-    
-    <button class="btn btn-create-site mt10" onclick="openCreateSite()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      Create Your Own Site
-    </button>
-  </div>
+  </div><!-- /page-templates -->
 
-</div>
+</div><!-- /main -->
 
 <!-- BOTTOM NAV -->
 <nav class="bnav">

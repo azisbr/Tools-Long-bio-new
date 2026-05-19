@@ -18,17 +18,17 @@ try:
 except ImportError:
     print("⚠ config.py not found, using defaults")
     SITE_CONFIG = {
-        "site_name": "FF BIO TOOL",
+        "site_name": "Zii BIO TOOL",
         "site_logo_emoji": "⚡",
         "freefire_version": "OB53",
         "youtube_link": "https://youtube.com",
-        "instagram_link": "https://instagram.com",
-        "telegram_link": "https://t.me/yourchannel",
-        "popup_title": "JOIN COMMUNITY",
-        "popup_message": "Follow us!",
-        "promo_popup_enabled": True,  # 👈 NEW: True = show popup, False = direct site
+        "instagram_link": "-",
+        "telegram_link": "-",
+        "popup_title": "Halo dek 🗿",
+        "popup_message": "Lanjutt",
+        "promo_popup_enabled": False,  # 👈 NEW: True = show popup, False = direct site
         "bio_char_limit": 280,
-        "default_region": "IND",
+        "default_region": "ID",
         "footer_text": "FF BIO TOOL",
         "howto_youtube_link": "https://youtu.be/your-tutorial",
         "howto_button_text": "📺 Watch Tutorial",
