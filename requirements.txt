@@ -1,6 +1,9 @@
-Flask
+Flask[async]
 requests
-PyJWT
+aiohttp
+googleapis-common-protos
 pycryptodome
 protobuf
-urllib3
+Werkzeug
+pymongo
+apscheduler
