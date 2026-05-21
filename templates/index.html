@@ -192,6 +192,29 @@ body::before{
 .provider-lbl{font-size:.54rem;color:var(--txt3);font-weight:500}
 .provider-hint{font-size:.58rem;text-align:center;margin-top:10px;color:var(--txt3);padding-top:10px;border-top:1px solid rgba(255,255,255,0.05)}
 
+/* HISTORY PAGE */
+.hist-empty{text-align:center;padding:30px 0;color:var(--txt3);font-size:.82rem}
+.hist-item{background:rgba(0,0,0,0.22);border:1px solid var(--glass-border);border-radius:14px;padding:12px 14px;margin-bottom:10px;position:relative;transition:.2s}
+.hist-item:active{transform:scale(0.98)}
+.hist-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hist-time{font-size:.62rem;color:var(--txt3);font-family:'DM Mono',monospace}
+.hist-status{font-size:.6rem;padding:2px 8px;border-radius:20px;font-weight:600}
+.hist-ok{background:rgba(80,210,130,0.15);border:1px solid rgba(120,255,170,0.25);color:rgba(160,255,200,0.9)}
+.hist-fail{background:rgba(255,80,80,0.15);border:1px solid rgba(255,120,120,0.25);color:rgba(255,160,160,0.9)}
+.hist-bio{font-size:.78rem;color:var(--txt2);line-height:1.5;word-break:break-all;margin-bottom:8px;padding:8px 10px;background:rgba(0,0,0,0.2);border-radius:9px;font-family:'DM Mono',monospace}
+.hist-meta{display:flex;gap:10px;font-size:.62rem;color:var(--txt3)}
+.hist-meta span{display:flex;align-items:center;gap:3px}
+.hist-actions{display:flex;gap:7px;margin-top:10px}
+.hist-use-btn{flex:1;padding:8px;border-radius:10px;background:var(--glass2);border:1px solid var(--glass-border);color:var(--txt2);font-size:.75rem;font-weight:600;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif}
+.hist-use-btn:hover{background:var(--glass3);color:var(--txt)}
+.hist-del-btn{padding:8px 12px;border-radius:10px;background:rgba(255,60,60,0.1);border:1px solid rgba(255,100,100,0.2);color:rgba(255,140,140,0.8);font-size:.75rem;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif}
+.hist-del-btn:hover{background:rgba(255,60,60,0.2)}
+.hist-tabs{display:flex;gap:6px;margin-bottom:14px}
+.hist-tab{flex:1;padding:9px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-border);color:var(--txt3);font-size:.75rem;font-weight:600;cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;text-align:center}
+.hist-tab.active{background:var(--glass3);border-color:var(--glass-border2);color:var(--txt)}
+.clear-all-btn{padding:8px 14px;border-radius:10px;background:rgba(255,60,60,0.1);border:1px solid rgba(255,100,100,0.2);color:rgba(255,140,140,0.8);font-size:.7rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-left:auto;display:flex;align-items:center;gap:5px}
+.hist-count-badge{font-size:.58rem;padding:2px 7px;background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);border-radius:20px;color:var(--txt3);margin-left:6px}
+
 /* FORMAT TOOLBAR */
 .fmt-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
 .fmt-btn{
@@ -512,6 +535,40 @@ body::before{
     </div>
   </div>
 
+  <!-- HISTORY PAGE -->
+  <div id="page-history" class="page">
+    <div class="page-header">
+      <div class="ph-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="ph-text"><h2>History</h2><p>Riwayat bio & aktivitas update</p></div>
+    </div>
+    <div class="card">
+      <div class="hist-tabs">
+        <button class="hist-tab active" id="tabBioHist" onclick="switchHistTab('bio')">📝 Bio Tersimpan <span class="hist-count-badge" id="bioCnt">0</span></button>
+        <button class="hist-tab" id="tabLogHist" onclick="switchHistTab('log')">📋 Log Aktivitas <span class="hist-count-badge" id="logCnt">0</span></button>
+      </div>
+      <!-- Bio History -->
+      <div id="bioHistSection">
+        <div class="sec-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Bio Pernah Dipakai
+          <button class="clear-all-btn" onclick="clearHistory('bio')">🗑 Hapus Semua</button>
+        </div>
+        <div id="bioHistList"><div class="hist-empty">Belum ada histori bio.<br>Bio yang berhasil diapply akan tersimpan di sini.</div></div>
+      </div>
+      <!-- Log History -->
+      <div id="logHistSection" style="display:none">
+        <div class="sec-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Log Aktivitas
+          <button class="clear-all-btn" onclick="clearHistory('log')">🗑 Hapus Semua</button>
+        </div>
+        <div id="logHistList"><div class="hist-empty">Belum ada log aktivitas.<br>Setiap kali apply bio akan tercatat di sini.</div></div>
+      </div>
+    </div>
+  </div>
+
 </div><!-- /main -->
 
 <!-- FLOATING BOTTOM NAV -->
@@ -527,6 +584,10 @@ body::before{
   <button class="bnav-item" onclick="switchPage('templates')">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
     <span class="nav-lbl">Templates</span>
+  </button>
+  <button class="bnav-item" onclick="switchPage('history')">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span class="nav-lbl">History</span>
   </button>
 </nav>
 
@@ -660,7 +721,8 @@ function switchPage(p){
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   document.getElementById('page-'+p).classList.add('active');
   document.querySelectorAll('.bnav-item').forEach(el=>el.classList.remove('active'));
-  ['home','editor','templates'].forEach((n,i)=>{ if(n===p) document.querySelectorAll('.bnav-item')[i].classList.add('active'); });
+  ['home','editor','templates','history'].forEach((n,i)=>{ if(n===p) document.querySelectorAll('.bnav-item')[i].classList.add('active'); });
+  if(p==='history') renderHistory();
 }
 
 function continueToSite(){ closeModal('welcomeModal'); }
@@ -736,11 +798,18 @@ async function applyBio(){
     let res=await fetch('/api/update-bio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jwt_token:jwt,bio:bio,region:region})});
     let d=await res.json();
     if(d.success){
+      // Simpan ke histori
+      addBioHistory(bio);
+      addLogHistory({ bio, uid: currentAccountInfo?.uid||'', region: region||'ind', success: true, time: Date.now() });
       document.getElementById('mo-uid').textContent=currentAccountInfo?.uid||'—';
       document.getElementById('mo-region').textContent=(region||'IND').toUpperCase();
       document.getElementById('mo-bio').innerHTML=parseBio(bio);
       openModal('successModal'); toast('Bio updated!');
-    } else { toast('Failed: '+(d.error||'Unknown error')); }
+    } else {
+      // Log kegagalan
+      addLogHistory({ bio, uid: currentAccountInfo?.uid||'', region: region||'ind', success: false, error: d.error||'Unknown error', time: Date.now() });
+      toast('Failed: '+(d.error||'Unknown error'));
+    }
   } catch(e){ toast('Error: '+e.message); }
   finally{ btn.innerHTML=orig; btn.disabled=false; }
 }
@@ -791,6 +860,141 @@ function toast(msg){
   let t=document.getElementById('toast');
   t.textContent=msg; t.style.top='60px';
   clearTimeout(_tt); _tt=setTimeout(()=>{ t.style.top='-60px'; },2800);
+}
+// ===== HISTORY SYSTEM =====
+const MAX_BIO_HIST = 30;
+const MAX_LOG_HIST = 50;
+
+function getHistory(type){ try{ return JSON.parse(localStorage.getItem('ff_hist_'+type)||'[]'); } catch(e){ return []; } }
+function saveHistory(type,arr){ localStorage.setItem('ff_hist_'+type, JSON.stringify(arr)); }
+
+function addBioHistory(bio){
+  let arr = getHistory('bio');
+  // Hindari duplikat
+  arr = arr.filter(x => x.bio !== bio);
+  arr.unshift({ bio, time: Date.now() });
+  if(arr.length > MAX_BIO_HIST) arr = arr.slice(0, MAX_BIO_HIST);
+  saveHistory('bio', arr);
+}
+
+function addLogHistory(entry){
+  let arr = getHistory('log');
+  arr.unshift(entry);
+  if(arr.length > MAX_LOG_HIST) arr = arr.slice(0, MAX_LOG_HIST);
+  saveHistory('log', arr);
+}
+
+function formatTime(ts){
+  let d = new Date(ts);
+  let now = new Date();
+  let diff = Math.floor((now - d) / 1000);
+  if(diff < 60) return diff + 's yang lalu';
+  if(diff < 3600) return Math.floor(diff/60) + 'm yang lalu';
+  if(diff < 86400) return Math.floor(diff/3600) + 'j yang lalu';
+  return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'}) + ' ' + d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+
+let currentHistTab = 'bio';
+function switchHistTab(t){
+  currentHistTab = t;
+  document.getElementById('tabBioHist').classList.toggle('active', t==='bio');
+  document.getElementById('tabLogHist').classList.toggle('active', t==='log');
+  document.getElementById('bioHistSection').style.display = t==='bio'?'block':'none';
+  document.getElementById('logHistSection').style.display = t==='log'?'block':'none';
+  renderHistory();
+}
+
+function renderHistory(){
+  // Bio history
+  let bioArr = getHistory('bio');
+  document.getElementById('bioCnt').textContent = bioArr.length;
+  let bList = document.getElementById('bioHistList');
+  if(!bioArr.length){
+    bList.innerHTML = '<div class="hist-empty">Belum ada histori bio.<br>Bio yang berhasil diapply akan tersimpan di sini.</div>';
+  } else {
+    bList.innerHTML = bioArr.map((item, idx) => `
+      <div class="hist-item">
+        <div class="hist-header">
+          <span class="hist-time">🕐 ${formatTime(item.time)}</span>
+        </div>
+        <div class="hist-bio">${escHtml(item.bio)}</div>
+        <div class="hist-actions">
+          <button class="hist-use-btn" onclick="loadBioFromHist(${idx})">📋 Pakai Bio Ini</button>
+          <button class="hist-del-btn" onclick="deleteBioHist(${idx})">🗑</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // Log history
+  let logArr = getHistory('log');
+  document.getElementById('logCnt').textContent = logArr.length;
+  let lList = document.getElementById('logHistList');
+  if(!logArr.length){
+    lList.innerHTML = '<div class="hist-empty">Belum ada log aktivitas.<br>Setiap kali apply bio akan tercatat di sini.</div>';
+  } else {
+    lList.innerHTML = logArr.map((item, idx) => `
+      <div class="hist-item">
+        <div class="hist-header">
+          <span class="hist-time">🕐 ${formatTime(item.time)}</span>
+          <span class="hist-status ${item.success?'hist-ok':'hist-fail'}">${item.success?'✓ Berhasil':'✗ Gagal'}</span>
+        </div>
+        <div class="hist-bio">${escHtml(item.bio)}</div>
+        <div class="hist-meta">
+          ${item.uid?`<span>👤 ${escHtml(item.uid)}</span>`:''}
+          ${item.region?`<span>🌏 ${escHtml(item.region.toUpperCase())}</span>`:''}
+          ${!item.success && item.error?`<span style="color:rgba(255,140,140,0.8)">⚠ ${escHtml(item.error)}</span>`:''}
+        </div>
+        <div class="hist-actions">
+          <button class="hist-use-btn" onclick="loadLogBioFromHist(${idx})">📋 Pakai Bio Ini</button>
+          <button class="hist-del-btn" onclick="deleteLogHist(${idx})">🗑</button>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function loadBioFromHist(idx){
+  let arr = getHistory('bio');
+  if(!arr[idx]) return;
+  let bio = arr[idx].bio;
+  document.getElementById('homeBioText').value = bio;
+  document.getElementById('bioText').value = bio;
+  updateHomePrev(); updateEditorPrev();
+  switchPage('home'); toast('Bio dimuat — Tap Apply!');
+}
+
+function loadLogBioFromHist(idx){
+  let arr = getHistory('log');
+  if(!arr[idx]) return;
+  let bio = arr[idx].bio;
+  document.getElementById('homeBioText').value = bio;
+  document.getElementById('bioText').value = bio;
+  updateHomePrev(); updateEditorPrev();
+  switchPage('home'); toast('Bio dimuat — Tap Apply!');
+}
+
+function deleteBioHist(idx){
+  let arr = getHistory('bio');
+  arr.splice(idx,1);
+  saveHistory('bio',arr);
+  renderHistory();
+  toast('Dihapus');
+}
+
+function deleteLogHist(idx){
+  let arr = getHistory('log');
+  arr.splice(idx,1);
+  saveHistory('log',arr);
+  renderHistory();
+  toast('Dihapus');
+}
+
+function clearHistory(type){
+  if(!confirm('Hapus semua '+(type==='bio'?'histori bio':'log aktivitas')+'?')) return;
+  saveHistory(type,[]);
+  renderHistory();
+  toast('Histori dihapus!');
 }
 </script>
 </body>
